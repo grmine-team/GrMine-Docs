@@ -11,7 +11,7 @@
       什么是 GrMine UI？
       <span class="gm-accordion-icon">▼</span>
     </button>
-    <div class="gm-accordion-content">
+    <div class="gm-accordion-content" hidden>
       GrMine UI 是一款追求精致极简的 CSS 组件库。
     </div>
   </div>
@@ -21,7 +21,7 @@
       <span class="gm-accordion-icon">▼</span>
     </button>
     <div class="gm-accordion-content">
-      通过 npm install grmine-ui 或 CDN 引入即可。
+      从 GitHub 仓库下载 `grmine-ui.css` 并引入即可。
     </div>
   </div>
 </div>
@@ -40,10 +40,10 @@
 
 ## 注意事项
 
-- 展开状态通过添加 `gm-accordion-item-open` 类名控制
-- 内容隐藏可通过 `[hidden]` 属性实现
-- 需配合 JavaScript 控制展开/折叠逻辑
+- 内容显隐由 `.gm-accordion-content` 的 `hidden` 属性控制（库内置 `.gm-accordion-content[hidden] { display: none }` 规则）
+- 在 `.gm-accordion-item` 上添加 `gm-accordion-item-open` 只会让 `.gm-accordion-icon` 旋转 180°，不会自动隐藏或显示内容；展开时应同时移除内容元素的 `hidden` 属性
+- 展开/折叠交互需配合 JavaScript 切换 `hidden` 属性与 `gm-accordion-item-open` 类名
 
 ## 暗色模式
 
-暗色模式下折叠项背景使用深色，触发按钮悬停态使用更深的灰色，展开指示箭头颜色自动适配。
+手风琴容器本身不设置背景色，暗色模式下边框通过 `--gm-border` 自动适配；触发按钮悬停使用 `--gm-bg-muted`（`#292826`），文字与图标分别使用 `--gm-fg`、`--gm-fg-muted` 的暗色值。

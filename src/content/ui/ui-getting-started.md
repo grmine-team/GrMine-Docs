@@ -4,16 +4,16 @@
 
 ## 引入样式
 
-在项目入口文件中引入 GrMine UI 样式：
+GrMine UI 的样式文件位于 [GitHub 仓库](https://github.com/grmine-team/GrMine-Docs) 的 `src/lib/grmine-ui.css`。下载并复制到项目目录后，在 HTML 中引入：
 
 ```html
-<link rel="stylesheet" href="grmine-ui.css" />
+<link rel="stylesheet" href="/path/to/grmine-ui.css" />
 ```
 
-或通过 npm 安装后引入：
+或在项目入口文件中引入：
 
 ```js
-import 'grmine-ui/dist/grmine-ui.css';
+import './lib/grmine-ui.css';
 ```
 
 ## 基础用法
@@ -21,8 +21,10 @@ import 'grmine-ui/dist/grmine-ui.css';
 所有组件均使用 `gm-` 前缀的 CSS 类名，无需 JavaScript 依赖：
 
 ```html
-<button class="gm-btn gm-btn--primary">开始使用</button>
+<button class="gm-btn gm-btn-primary">开始使用</button>
 ```
+
+> 纯 CSS 库只负责样式；Modal、Tabs、Accordion 等交互组件的显隐与状态切换需要自行通过属性、类名或 JavaScript 控制。
 
 ## 启用暗色模式
 
@@ -42,6 +44,6 @@ document.documentElement.setAttribute('data-theme', 'dark');
 
 ## 下一步
 
-- 阅读 [安装指南](/installation) 了解详细安装方式
-- 阅读 [设计原则](/design-principles) 理解设计理念
+- 阅读 [安装指南](#/ui/ui-installation) 了解详细安装方式
+- 阅读 [设计原则](#/ui/ui-design-principles) 理解设计理念
 - 浏览组件文档，开始构建界面

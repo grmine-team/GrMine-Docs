@@ -38,10 +38,12 @@
 
 ## 注意事项
 
-- 显示/隐藏需通过 JavaScript 控制类名或属性
-- 点击遮罩层关闭是常见交互模式
-- 打开模态框时应锁定页面滚动（`document.body.style.overflow = 'hidden'`）
+- 组件库只提供样式，未提供显隐辅助类或 JavaScript 逻辑；需自行控制渲染或切换自定义显示类（`.gm-modal-overlay` 使用 `display: flex`，仅添加 `hidden` 属性不会覆盖该声明）
+- 点击遮罩层关闭需要自行绑定事件
+- 打开模态框时建议锁定页面滚动（`document.body.style.overflow = 'hidden'`）
+- 对话框默认 `max-width: 28rem`、`max-height: 85vh`，内容区 `.gm-modal-body` 可纵向滚动
+- 打开时自带遮罩淡入与对话框弹入动画
 
 ## 暗色模式
 
-暗色模式下遮罩层使用更深的半透明黑色，对话框背景使用深色。
+暗色模式下对话框背景切换为 `--gm-bg-elevated`（`#1c1b19`），边框与阴影适配暗色令牌；遮罩层没有单独的暗色覆盖，仍使用 `rgba(0, 0, 0, 0.4)`。
